@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_PO_Reference__c</fullName>
+    <description>Stores the original purchase order reference issued by the buyer.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the purchase order number provided by the buyer.</inlineHelpText>
+    <label>Buyer PO Reference</label>
+    <length>50</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

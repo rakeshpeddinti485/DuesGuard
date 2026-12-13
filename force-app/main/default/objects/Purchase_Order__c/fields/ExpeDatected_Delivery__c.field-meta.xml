@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExpeDatected_Delivery__c</fullName>
+    <description>Planned delivery date for the ordered goods or services.</description>
+    <inlineHelpText>Enter the agreed delivery date.</inlineHelpText>
+    <label>ExpeDatected Delivery</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

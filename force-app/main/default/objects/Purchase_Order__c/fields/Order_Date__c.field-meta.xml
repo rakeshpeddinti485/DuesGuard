@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Date__c</fullName>
+    <defaultValue>TODAY()</defaultValue>
+    <description>Date on which the purchase order was received.</description>
+    <inlineHelpText>Enter the date the buyer placed the order.</inlineHelpText>
+    <label>Order Date</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

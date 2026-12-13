@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Credit_Hold__c</fullName>
+    <description>Displays the current credit hold status of the associated buyer.</description>
+    <formula>Buyer__r.Credit_Hold__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Indicates whether the buyer is restricted from placing new orders.</inlineHelpText>
+    <label>Buyer Credit Hold</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
