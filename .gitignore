@@ -1,0 +1,10 @@
+.sf/
+.sfdx/
+node_modules/
+.env
+.env.*
+*.log
+*.csv
+*.xlsx
+*.pem
+*.key
