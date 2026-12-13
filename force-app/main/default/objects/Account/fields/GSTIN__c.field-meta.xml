@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GSTIN__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Stores the buyer&apos;s Goods and Services Tax Identification Number.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter the buyer&apos;s 15-character GSTIN.</inlineHelpText>
+    <label>GSTIN</label>
+    <length>15</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

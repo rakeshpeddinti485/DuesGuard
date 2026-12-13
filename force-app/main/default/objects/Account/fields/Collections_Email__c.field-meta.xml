@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collections_Email__c</fullName>
+    <description>Email address of the buyer&apos;s accounts payable or finance department.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Payment reminders and overdue notifications will be sent to this address.</inlineHelpText>
+    <label>Collections Email</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

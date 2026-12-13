@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Hold__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether the buyer is restricted from placing new purchase orders.</description>
+    <inlineHelpText>New purchase orders will be blocked when credit hold is active.</inlineHelpText>
+    <label>Credit Hold</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

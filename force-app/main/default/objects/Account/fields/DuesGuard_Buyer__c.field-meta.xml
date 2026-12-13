@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DuesGuard_Buyer__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Identifies accounts managed by the DuesGuard application.</description>
+    <inlineHelpText>Select this checkbox if the account is a buyer managed by DuesGuard.</inlineHelpText>
+    <label>DuesGuard Buyer</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

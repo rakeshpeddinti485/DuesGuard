@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Risk_Score__c</fullName>
+    <description>Calculated buyer risk score ranging from 0 to 100.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Higher scores indicate higher payment default risk.</inlineHelpText>
+    <label>Buyer Risk Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
