@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Reason__c</fullName>
+    <description>Records the reason why a pending payment failed before successful clearance.</description>
+    <inlineHelpText>Enter the failure details when the payment status is Failed.</inlineHelpText>
+    <label>Failure Reason</label>
+    <length>1000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

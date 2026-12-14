@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interest_Allocated_Amount__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Total active payment allocations applied towards recoverable statutory interest.</description>
+    <inlineHelpText>Automatically updated when payments are allocated towards invoice interest.</inlineHelpText>
+    <label>Interest Allocated Amount</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

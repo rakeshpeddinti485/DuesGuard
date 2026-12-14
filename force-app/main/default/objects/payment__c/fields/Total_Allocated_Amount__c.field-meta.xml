@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Allocated_Amount__c</fullName>
+    <description>Calculates the total amount allocated towards invoice principal and interest.</description>
+    <formula>BLANKVALUE(Principal_Allocated_Amount__c, 0) +
+BLANKVALUE(Interest_Allocated_Amount__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Automatically calculates the combined principal and interest allocations.</inlineHelpText>
+    <label>Total Allocated Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

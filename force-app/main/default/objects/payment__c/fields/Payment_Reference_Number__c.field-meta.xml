@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Reference_Number__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Stores a unique payment receipt reference from the accounting system or finance department.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Enter a unique receipt reference to prevent duplicate payment records.</inlineHelpText>
+    <label>Payment Reference Number</label>
+    <length>80</length>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

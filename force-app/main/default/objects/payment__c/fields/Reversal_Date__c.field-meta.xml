@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reversal_Date__c</fullName>
+    <description>Records the effective date on which a previously cleared payment was reversed.</description>
+    <inlineHelpText>Enter the reversal date when a cleared payment is reversed.</inlineHelpText>
+    <label>Reversal Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocation_Preference__c</fullName>
+    <description>Determines how the payment is distributed between invoice principal and recoverable interest.</description>
+    <inlineHelpText>Select the authorized allocation preference for this payment.</inlineHelpText>
+    <label>Allocation Preference</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Principal First</fullName>
+                <default>true</default>
+                <label>Principal First</label>
+            </value>
+            <value>
+                <fullName>Interest First</fullName>
+                <default>false</default>
+                <label>Interest First</label>
+            </value>
+            <value>
+                <fullName>Principal Only</fullName>
+                <default>false</default>
+                <label>Principal Only</label>
+            </value>
+            <value>
+                <fullName>Interest Only</fullName>
+                <default>false</default>
+                <label>Interest Only</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Date__c</fullName>
+    <defaultValue>TODAY()</defaultValue>
+    <description>Records the effective payment date confirmed by the finance department.</description>
+    <inlineHelpText>Enter the actual effective payment date, not the date of record entry.</inlineHelpText>
+    <label>Payment Date</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

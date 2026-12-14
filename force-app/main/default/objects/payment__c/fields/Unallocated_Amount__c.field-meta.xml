@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unallocated_Amount__c</fullName>
+    <description>Calculates the remaining cleared payment amount available for invoice allocation.</description>
+    <formula>IF(
+    ISPICKVAL(Payment_Status__c, &quot;Cleared&quot;),
+    Payment_Amount__c - Total_Allocated_Amount__c,
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Displays the remaining funds available for allocation to outstanding invoices.</inlineHelpText>
+    <label>Unallocated Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
