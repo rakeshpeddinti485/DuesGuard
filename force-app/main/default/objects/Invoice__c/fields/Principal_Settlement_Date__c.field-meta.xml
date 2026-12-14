@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Principal_Settlement_Date__c</fullName>
+    <description>Date on which the invoice principal balance became zero.</description>
+    <inlineHelpText>Automatically populated when the invoice principal is fully paid or closed through write-off.</inlineHelpText>
+    <label>Principal Settlement Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Written_Payment_Agreement__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether written payment terms apply to this invoice.</description>
+    <inlineHelpText>Select if payment terms were agreed in writing.</inlineHelpText>
+    <label>Written Payment Agreement</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

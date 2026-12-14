@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>dentifies the buyer responsible for paying the invoice.</description>
+    <inlineHelpText>Select the buyer associated with this invoice</inlineHelpText>
+    <label>Buyer</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Invoices</relationshipLabel>
+    <relationshipName>Invoices</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

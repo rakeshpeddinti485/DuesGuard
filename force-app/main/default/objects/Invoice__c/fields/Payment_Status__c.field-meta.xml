@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Status__c</fullName>
+    <description>Automatically identifies the current principal payment status.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Invoice_Status__c, &quot;Draft&quot;),
+    &quot;Draft&quot;,
+    IF(
+        ISPICKVAL(Invoice_Status__c, &quot;Cancelled&quot;),
+        &quot;Cancelled&quot;,
+        IF(
+            Outstanding_Amount__c &lt;= 0,
+            IF(
+                Principal_Written_Off__c &gt; 0,
+                &quot;Closed with Write-off&quot;,
+                &quot;Paid&quot;
+            ),
+            IF(
+                Principal_Paid_Amount__c &gt; 0,
+                &quot;Partially Paid&quot;,
+                &quot;Unpaid&quot;
+            )
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Calculated using invoice status, principal payments and outstanding balance.</inlineHelpText>
+    <label>Payment Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

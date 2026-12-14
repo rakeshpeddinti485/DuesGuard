@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outstanding_Amount__c</fullName>
+    <description>Calculates the remaining collectible invoice principal.</description>
+    <formula>IF(
+    ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;),
+    Total_Invoice_Amount__c -
+    BLANKVALUE(Principal_Paid_Amount__c, 0) -
+    BLANKVALUE(Principal_Written_Off__c, 0),
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Displays unpaid principal after payment allocations and approved write-offs.</inlineHelpText>
+    <label>Outstanding Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

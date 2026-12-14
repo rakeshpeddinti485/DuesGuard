@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Write_off_Reason__c</fullName>
+    <description>Records the justification for requesting a write-off of outstanding amounts.</description>
+    <inlineHelpText>Explain why the outstanding debt is considered unrecoverable.</inlineHelpText>
+    <label>Write-off Reason</label>
+    <length>2000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

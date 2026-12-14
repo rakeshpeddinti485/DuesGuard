@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Overdue__c</fullName>
+    <description>Calculates the number of days an outstanding invoice has exceeded its payment deadline</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    OR(
+        NOT(ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;)),
+        ISBLANK(Payment_Due_Date__c),
+        Outstanding_Amount__c &lt;= 0
+    ),
+    0,
+    MAX(0, TODAY() - Payment_Due_Date__c)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Automatically updated based on the current date and payment due date</inlineHelpText>
+    <label>Days Overdue</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
