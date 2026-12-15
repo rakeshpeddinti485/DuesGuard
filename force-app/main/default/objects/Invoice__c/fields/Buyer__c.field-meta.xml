@@ -6,7 +6,6 @@
     <inlineHelpText>Select the buyer associated with this invoice</inlineHelpText>
     <label>Buyer</label>
     <referenceTo>Account</referenceTo>
-    <relationshipLabel>Invoices</relationshipLabel>
     <relationshipName>Invoices</relationshipName>
     <required>true</required>
     <trackHistory>false</trackHistory>
