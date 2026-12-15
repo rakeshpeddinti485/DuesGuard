@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Interest_Overpayment</fullName>
+    <active>true</active>
+    <description>Ensures that paid and written-off interest cannot exceed total accrued interest.</description>
+    <errorConditionFormula>BLANKVALUE(Interest_Paid_Amount__c, 0) +
+BLANKVALUE(Interest_Written_Off__c, 0) &gt;
+BLANKVALUE(Accrued_Interest__c, 0)</errorConditionFormula>
+    <errorMessage>Interest Paid Amount plus Interest Written Off cannot exceed Accrued Interest.</errorMessage>
+</ValidationRule>

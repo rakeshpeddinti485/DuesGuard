@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_PO_Buyer</fullName>
+    <active>true</active>
+    <description>Ensures that the selected Purchase Order belongs to the same buyer as the Invoice.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Purchase_Order__c)),
+    Buyer__c &lt;&gt; Purchase_Order__r.Buyer__c
+)</errorConditionFormula>
+    <errorDisplayField>Purchase_Order__c</errorDisplayField>
+    <errorMessage>The selected Purchase Order must belong to the Invoice Buyer.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Cancellation_Date</fullName>
+    <active>true</active>
+    <description>Ensures that the cancellation date is not earlier than the invoice date or in the future and is populated only for cancelled invoices.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Cancellation_Date__c)),
+    OR(
+        Cancellation_Date__c &lt; Invoice_Date__c,
+        Cancellation_Date__c &gt; TODAY(),
+        NOT(ISPICKVAL(Invoice_Status__c, &quot;Cancelled&quot;))
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Cancellation_Date__c</errorDisplayField>
+    <errorMessage>Cancellation Date must be between Invoice Date and today and can only be entered for cancelled invoices.</errorMessage>
+</ValidationRule>

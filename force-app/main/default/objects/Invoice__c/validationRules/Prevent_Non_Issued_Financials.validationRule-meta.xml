@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Non_Issued_Financials</fullName>
+    <active>true</active>
+    <description>Prevents draft or cancelled invoices from holding payment, interest or write-off balances and prevents financial history from being cleared during cancellation.</description>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;)),
+    OR(
+        BLANKVALUE(Principal_Paid_Amount__c, 0) &gt; 0,
+        BLANKVALUE(Principal_Written_Off__c, 0) &gt; 0,
+        BLANKVALUE(Accrued_Interest__c, 0) &gt; 0,
+        BLANKVALUE(Interest_Paid_Amount__c, 0) &gt; 0,
+        BLANKVALUE(Interest_Written_Off__c, 0) &gt; 0,
+        AND(
+            NOT(ISNEW()),
+            ISCHANGED(Invoice_Status__c),
+            OR(
+                BLANKVALUE(
+                    PRIORVALUE(Principal_Paid_Amount__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Principal_Written_Off__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Accrued_Interest__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Interest_Paid_Amount__c), 0
+                ) &gt; 0,
+                BLANKVALUE(
+                    PRIORVALUE(Interest_Written_Off__c), 0
+                ) &gt; 0
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Invoice_Status__c</errorDisplayField>
+    <errorMessage>Only Issued invoices can contain financial settlement or interest amounts. Resolve existing financial transactions before changing the invoice status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Statutory_Acceptance</fullName>
+    <active>true</active>
+    <description>Requires a verified acceptance date before issuing an invoice subject to statutory interest provisions.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;),
+    Statutory_Interest_Applicable__c,
+    ISBLANK(Acceptance_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Acceptance_Date__c</errorDisplayField>
+    <errorMessage>Enter Acceptance Date before issuing an invoice eligible for statutory interest.</errorMessage>
+</ValidationRule>

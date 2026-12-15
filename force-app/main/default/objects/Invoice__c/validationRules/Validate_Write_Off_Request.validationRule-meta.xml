@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Write_Off_Request</fullName>
+    <active>true</active>
+    <description>Ensures write-off requests contain valid amounts, a reason and sufficient outstanding balances before approval.</description>
+    <errorConditionFormula>OR(
+    BLANKVALUE(Requested_Principal_Write_off__c, 0) &lt; 0,
+    BLANKVALUE(Requested_Interest_Write_off__c, 0) &lt; 0,
+    AND(
+        ISPICKVAL(Write_off_Status__c, &quot;Pending Approval&quot;),
+        OR(
+            NOT(ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;)),
+            ISBLANK(Write_off_Reason__c),
+            (
+                BLANKVALUE(
+                    Requested_Principal_Write_off__c, 0
+                ) +
+                BLANKVALUE(
+                    Requested_Interest_Write_off__c, 0
+                )
+            ) &lt;= 0,
+            BLANKVALUE(
+                Requested_Principal_Write_off__c, 0
+            ) &gt; Outstanding_Amount__c,
+            BLANKVALUE(
+                Requested_Interest_Write_off__c, 0
+            ) &gt; Interest_Recoverable__c
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Enter valid write-off amounts and a reason. Pending requests must be for issued invoices and cannot exceed recoverable balances.</errorMessage>
+</ValidationRule>

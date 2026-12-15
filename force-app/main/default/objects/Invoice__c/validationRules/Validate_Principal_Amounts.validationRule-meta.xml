@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Principal_Amounts</fullName>
+    <active>true</active>
+    <description>Prevents negative principal paid amounts and principal write-off amounts.</description>
+    <errorConditionFormula>OR(
+    BLANKVALUE(Principal_Paid_Amount__c, 0) &lt; 0,
+    BLANKVALUE(Principal_Written_Off__c, 0) &lt; 0
+)</errorConditionFormula>
+    <errorMessage>Principal Paid Amount and Principal Written Off cannot be negative.</errorMessage>
+</ValidationRule>

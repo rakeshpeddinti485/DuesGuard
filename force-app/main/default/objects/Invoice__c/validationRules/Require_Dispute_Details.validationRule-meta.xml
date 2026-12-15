@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Dispute_Details</fullName>
+    <active>true</active>
+    <description>Requires supporting dispute information when an invoice is disputed, under review or resolved.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Dispute_Status__c, &quot;Disputed&quot;),
+        ISPICKVAL(Dispute_Status__c, &quot;Under Review&quot;),
+        ISPICKVAL(Dispute_Status__c, &quot;Resolved&quot;)
+    ),
+    ISBLANK(Dispute_Details__c)
+)</errorConditionFormula>
+    <errorDisplayField>Dispute_Details__c</errorDisplayField>
+    <errorMessage>Enter Dispute Details for disputed, under-review or resolved invoices.</errorMessage>
+</ValidationRule>

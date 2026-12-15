@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Non_Statutory_Due_Date</fullName>
+    <active>true</active>
+    <description>Requires a contractual payment deadline when an issued invoice is not eligible for statutory interest.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Invoice_Status__c, &quot;Issued&quot;),
+    NOT(Statutory_Interest_Applicable__c),
+    ISBLANK(Non_Statutory_Due_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Non_Statutory_Due_Date__c</errorDisplayField>
+    <errorMessage>Enter Non Statutory Due Date for invoices without statutory interest eligibility.</errorMessage>
+</ValidationRule>

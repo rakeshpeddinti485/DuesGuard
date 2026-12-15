@@ -6,7 +6,6 @@
     <inlineHelpText>Select the related purchase order, if available.</inlineHelpText>
     <label>Purchase Order</label>
     <referenceTo>Purchase_Order__c</referenceTo>
-    <relationshipLabel>Invoices</relationshipLabel>
     <relationshipName>Invoices</relationshipName>
     <required>false</required>
     <trackHistory>false</trackHistory>
