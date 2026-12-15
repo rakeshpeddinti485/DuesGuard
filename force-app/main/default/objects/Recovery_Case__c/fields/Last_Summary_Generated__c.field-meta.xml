@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Summary_Generated__c</fullName>
+    <description>Stores the timestamp of the most recent successful recovery case summary generation.</description>
+    <inlineHelpText>Automatically updated when the case summary is generated.</inlineHelpText>
+    <label>Last Summary Generated</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

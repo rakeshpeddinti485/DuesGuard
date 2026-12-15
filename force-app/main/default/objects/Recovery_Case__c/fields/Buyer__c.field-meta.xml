@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the buyer responsible for the outstanding debt.</description>
+    <inlineHelpText>Select the buyer associated with the recovery case.</inlineHelpText>
+    <label>Buyer</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Recovery Cases</relationshipLabel>
+    <relationshipName>Recovery_Cases</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

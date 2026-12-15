@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Due_Date_at_Opening__c</fullName>
+    <description>Preserves the applicable invoice payment deadline when the recovery case was opened.</description>
+    <inlineHelpText>Automatically captures the original payment due date at case creation.</inlineHelpText>
+    <label>Due Date at Opening</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

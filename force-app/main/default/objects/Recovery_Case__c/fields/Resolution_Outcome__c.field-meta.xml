@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution_Outcome__c</fullName>
+    <description>Identifies the final outcome of the recovery process.</description>
+    <inlineHelpText>Select the settlement or closure outcome of the recovery case.</inlineHelpText>
+    <label>Resolution Outcome</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending</fullName>
+                <default>true</default>
+                <label>Pending</label>
+            </value>
+            <value>
+                <fullName>Full Recovery</fullName>
+                <default>false</default>
+                <label>Full Recovery</label>
+            </value>
+            <value>
+                <fullName>Partial Settlement</fullName>
+                <default>false</default>
+                <label>Partial Settlement</label>
+            </value>
+            <value>
+                <fullName>Approved Write-off</fullName>
+                <default>false</default>
+                <label>Approved Write-off</label>
+            </value>
+            <value>
+                <fullName>Dispute Resolved</fullName>
+                <default>false</default>
+                <label>Dispute Resolved</label>
+            </value>
+            <value>
+                <fullName>Claim Withdrawn</fullName>
+                <default>false</default>
+                <label>Claim Withdrawn</label>
+            </value>
+            <value>
+                <fullName>Unrecoverable</fullName>
+                <default>false</default>
+                <label>Unrecoverable</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

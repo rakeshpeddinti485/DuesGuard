@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recovery_Case__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Associates collection activities and communication evidence with the related recovery case.</description>
+    <inlineHelpText>Select the recovery case associated with this collection activity, if applicable.</inlineHelpText>
+    <label>Recovery Case</label>
+    <referenceTo>Recovery_Case__c</referenceTo>
+    <relationshipLabel>Follow-up Logs</relationshipLabel>
+    <relationshipName>Follow_up_Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

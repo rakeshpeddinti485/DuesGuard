@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closure_Notes__c</fullName>
+    <description>Records the justification and supporting details for closing the recovery case.</description>
+    <inlineHelpText>Explain how and why the recovery case was closed.</inlineHelpText>
+    <label>Closure Notes</label>
+    <length>5000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recovery_Reason__c</fullName>
+    <description>Identifies the primary reason for initiating recovery</description>
+    <inlineHelpText>Select the reason for opening the recovery case.</inlineHelpText>
+    <label>Recovery Reason</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Payment Overdue</fullName>
+                <default>true</default>
+                <label>Payment Overdue</label>
+            </value>
+            <value>
+                <fullName>Broken Payment Promise</fullName>
+                <default>false</default>
+                <label>Broken Payment Promise</label>
+            </value>
+            <value>
+                <fullName>Repeated Payment Delays</fullName>
+                <default>false</default>
+                <label>Repeated Payment Delays</label>
+            </value>
+            <value>
+                <fullName>Payment Refused</fullName>
+                <default>false</default>
+                <label>Payment Refused</label>
+            </value>
+            <value>
+                <fullName>Unresolved Dispute</fullName>
+                <default>false</default>
+                <label>Unresolved Dispute</label>
+            </value>
+            <value>
+                <fullName>Interest Not Paid</fullName>
+                <default>false</default>
+                <label>Interest Not Paid</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

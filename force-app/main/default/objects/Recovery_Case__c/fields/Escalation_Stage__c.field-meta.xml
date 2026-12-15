@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Stage__c</fullName>
+    <description>Tracks the current stage of the debt recovery and escalation process.</description>
+    <inlineHelpText>Select the current collection or legal escalation stage.</inlineHelpText>
+    <label>Escalation Stage</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Initial Recovery</fullName>
+                <default>true</default>
+                <label>Initial Recovery</label>
+            </value>
+            <value>
+                <fullName>Finance Follow-up</fullName>
+                <default>false</default>
+                <label>Finance Follow-up</label>
+            </value>
+            <value>
+                <fullName>Management Escalation</fullName>
+                <default>false</default>
+                <label>Management Escalation</label>
+            </value>
+            <value>
+                <fullName>Final Demand</fullName>
+                <default>false</default>
+                <label>Final Demand</label>
+            </value>
+            <value>
+                <fullName>Legal Notice</fullName>
+                <default>false</default>
+                <label>Legal Notice</label>
+            </value>
+            <value>
+                <fullName>Legal Review</fullName>
+                <default>false</default>
+                <label>Legal Review</label>
+            </value>
+            <value>
+                <fullName>MSEFC Filing</fullName>
+                <default>false</default>
+                <label>MSEFC Filing</label>
+            </value>
+            <value>
+                <fullName>Settlement Negotiation</fullName>
+                <default>false</default>
+                <label>Settlement Negotiation</label>
+            </value>
+            <value>
+                <fullName>Recovery Completed</fullName>
+                <default>false</default>
+                <label>Recovery Completed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Outstanding_Principal__c</fullName>
+    <description>Displays the current outstanding principal of the associated invoice.</description>
+    <formula>BLANKVALUE(invoice__r.Outstanding_Amount__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Automatically retrieves the latest unpaid invoice principal.</inlineHelpText>
+    <label>Current Outstanding Principal</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

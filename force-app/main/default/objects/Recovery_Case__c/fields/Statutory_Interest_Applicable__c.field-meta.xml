@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Statutory_Interest_Applicable__c</fullName>
+    <description>Indicates whether statutory delayed payment provisions apply to the associated invoice.</description>
+    <formula>invoice__r.Statutory_Interest_Applicable__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Automatically retrieves the invoice&apos;s statutory interest eligibility indicator</inlineHelpText>
+    <label>Statutory Interest Applicable</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
