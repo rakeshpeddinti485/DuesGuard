@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follow_up_Outcome__c</fullName>
+    <description>Records the buyer&apos;s response or the outcome of the collection activity.</description>
+    <inlineHelpText>Select the result of the follow-up communication.</inlineHelpText>
+    <label>Follow-up Outcome</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Awaiting Response</fullName>
+                <default>true</default>
+                <label>Awaiting Response</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+            <value>
+                <fullName>Buyer Contacted</fullName>
+                <default>false</default>
+                <label>Buyer Contacted</label>
+            </value>
+            <value>
+                <fullName>Promised Payment</fullName>
+                <default>false</default>
+                <label>Promised Payment</label>
+            </value>
+            <value>
+                <fullName>Partial Payment Received</fullName>
+                <default>false</default>
+                <label>Partial Payment Received</label>
+            </value>
+            <value>
+                <fullName>Full Payment Received</fullName>
+                <default>false</default>
+                <label>Full Payment Received</label>
+            </value>
+            <value>
+                <fullName>Payment Refused</fullName>
+                <default>false</default>
+                <label>Payment Refused</label>
+            </value>
+            <value>
+                <fullName>Dispute Raised</fullName>
+                <default>false</default>
+                <label>Dispute Raised</label>
+            </value>
+            <value>
+                <fullName>Dispute Resolved</fullName>
+                <default>false</default>
+                <label>Dispute Resolved</label>
+            </value>
+            <value>
+                <fullName>Escalation Required</fullName>
+                <default>false</default>
+                <label>Escalation Required</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

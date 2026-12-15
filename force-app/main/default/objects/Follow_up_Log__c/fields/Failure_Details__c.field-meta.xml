@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failure_Details__c</fullName>
+    <description>Records technical or operational reasons for unsuccessful follow-up activities.</description>
+    <inlineHelpText>Enter or automatically capture the reason why the reminder or communication failed.</inlineHelpText>
+    <label>Failure Details</label>
+    <length>2000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

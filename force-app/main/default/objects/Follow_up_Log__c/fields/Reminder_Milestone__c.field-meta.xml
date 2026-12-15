@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reminder_Milestone__c</fullName>
+    <description>Identifies the payment reminder or escalation milestone associated with the follow-up.</description>
+    <inlineHelpText>Automatically identifies the configured reminder milestone.</inlineHelpText>
+    <label>Reminder Milestone</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>true</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Pre-Due Reminder</fullName>
+                <default>false</default>
+                <label>Pre-Due Reminder</label>
+            </value>
+            <value>
+                <fullName>Day 30</fullName>
+                <default>false</default>
+                <label>Day 30</label>
+            </value>
+            <value>
+                <fullName>Day 40</fullName>
+                <default>false</default>
+                <label>Day 40</label>
+            </value>
+            <value>
+                <fullName>Day 45</fullName>
+                <default>false</default>
+                <label>Day 45</label>
+            </value>
+            <value>
+                <fullName>Due Date</fullName>
+                <default>false</default>
+                <label>Due Date</label>
+            </value>
+            <value>
+                <fullName>Overdue Reminder</fullName>
+                <default>false</default>
+                <label>Overdue Reminder</label>
+            </value>
+            <value>
+                <fullName>Final Reminder</fullName>
+                <default>false</default>
+                <label>Final Reminder</label>
+            </value>
+            <value>
+                <fullName>Legal Escalation</fullName>
+                <default>false</default>
+                <label>Legal Escalation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

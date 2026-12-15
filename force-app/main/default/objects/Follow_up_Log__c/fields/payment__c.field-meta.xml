@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>payment__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Identifies a payment associated with a collection activity or payment confirmation.</description>
+    <inlineHelpText>Select the related payment if the activity concerns a received payment.</inlineHelpText>
+    <label>payment</label>
+    <referenceTo>payment__c</referenceTo>
+    <relationshipLabel>Follow-up Logs</relationshipLabel>
+    <relationshipName>Follow_up_Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Overdue_at_Follow_up__c</fullName>
+    <description>Stores the historical number of overdue days at the time the collection activity occurred.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Automatically captures the invoice&apos;s overdue duration when the follow-up is performed.</inlineHelpText>
+    <label>Days Overdue at Follow-up</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

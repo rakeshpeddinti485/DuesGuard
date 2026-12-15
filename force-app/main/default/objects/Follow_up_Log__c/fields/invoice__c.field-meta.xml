@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>invoice__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the invoice associated with the collection activity.</description>
+    <inlineHelpText>Select an invoice for invoice-specific reminders or collection activities.</inlineHelpText>
+    <label>invoice</label>
+    <referenceTo>Invoice__c</referenceTo>
+    <relationshipLabel>Follow-up Logs</relationshipLabel>
+    <relationshipName>Follow_up_Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

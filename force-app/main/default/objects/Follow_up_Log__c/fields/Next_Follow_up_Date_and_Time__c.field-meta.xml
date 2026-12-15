@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Next_Follow_up_Date_and_Time__c</fullName>
+    <description>Stores the planned date and time for the next collection activity</description>
+    <inlineHelpText>Enter when the buyer should be contacted again.</inlineHelpText>
+    <label>Next Follow-up Date and Time</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

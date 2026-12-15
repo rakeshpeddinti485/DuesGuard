@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follow_up_Type__c</fullName>
+    <description>Identifies the business purpose of the collection activity.</description>
+    <inlineHelpText>Select the type of reminder, follow-up or escalation activity.</inlineHelpText>
+    <label>Follow-up Type</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Manual Follow-up</fullName>
+                <default>true</default>
+                <label>Manual Follow-up</label>
+            </value>
+            <value>
+                <fullName>Automated Reminder</fullName>
+                <default>false</default>
+                <label>Automated Reminder</label>
+            </value>
+            <value>
+                <fullName>Payment Confirmation</fullName>
+                <default>false</default>
+                <label>Payment Confirmation</label>
+            </value>
+            <value>
+                <fullName>Payment Commitment</fullName>
+                <default>false</default>
+                <label>Payment Commitment</label>
+            </value>
+            <value>
+                <fullName>Dispute Follow-up</fullName>
+                <default>false</default>
+                <label>Dispute Follow-up</label>
+            </value>
+            <value>
+                <fullName>Escalation</fullName>
+                <default>false</default>
+                <label>Escalation</label>
+            </value>
+            <value>
+                <fullName>Legal Notice</fullName>
+                <default>false</default>
+                <label>Legal Notice</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
