@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Actual_Delivery_Date</fullName>
+    <active>true</active>
+    <description>Ensures that the actual delivery date is neither earlier than the order date nor in the future.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Actual_Delivery_Date__c)),
+    OR(
+        Actual_Delivery_Date__c &lt; Order_Date__c,
+        Actual_Delivery_Date__c &gt; TODAY()
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Actual_Delivery_Date__c</errorDisplayField>
+    <errorMessage>Actual Delivery Date must be between the Order Date and today.</errorMessage>
+</ValidationRule>

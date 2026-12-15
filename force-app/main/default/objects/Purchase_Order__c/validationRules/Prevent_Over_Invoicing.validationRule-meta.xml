@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Over_Invoicing</fullName>
+    <active>true</active>
+    <description>Prevents the total invoiced amount from exceeding the total purchase order value, including taxes.</description>
+    <errorConditionFormula>BLANKVALUE(Total_Invoiced_Amount__c, 0) &gt;
+Total_Order_Amount__c</errorConditionFormula>
+    <errorDisplayField>Total_Invoiced_Amount__c</errorDisplayField>
+    <errorMessage>Total Invoiced Amount cannot exceed Total Order Amount.</errorMessage>
+</ValidationRule>

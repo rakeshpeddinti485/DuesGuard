@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Payment_Terms</fullName>
+    <active>true</active>
+    <description>Ensures valid purchase order credit terms based on whether a written payment agreement exists.</description>
+    <errorConditionFormula>OR(
+    AND(
+        Written_Payment_Agreement__c,
+        OR(
+            ISBLANK(Credit_Terms_Days__c),
+            Credit_Terms_Days__c &lt; 1,
+            Credit_Terms_Days__c &gt; 45
+        )
+    ),
+    AND(
+        NOT(Written_Payment_Agreement__c),
+        NOT(ISBLANK(Credit_Terms_Days__c)),
+        Credit_Terms_Days__c &lt;&gt; 15
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Credit_Terms_Days__c</errorDisplayField>
+    <errorMessage>With a written agreement, enter credit terms between 1 and 45 days. Without an agreement, leave credit terms blank or enter 15 days.</errorMessage>
+</ValidationRule>

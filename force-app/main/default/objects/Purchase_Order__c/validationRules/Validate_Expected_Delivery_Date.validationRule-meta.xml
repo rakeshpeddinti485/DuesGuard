@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Expected_Delivery_Date</fullName>
+    <active>true</active>
+    <description>Ensures that the expected delivery date is not earlier than the purchase order date</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Expected_Delivery_Date__c)),
+    Expected_Delivery_Date__c &lt; Order_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Expected_Delivery_Date__c</errorDisplayField>
+    <errorMessage>Expected Delivery Date cannot be earlier than Order Date.</errorMessage>
+</ValidationRule>

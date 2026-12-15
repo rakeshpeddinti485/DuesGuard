@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Cancellation_Date</fullName>
+    <active>true</active>
+    <description>Ensures the cancellation date is valid and is populated only for cancelled purchase orders.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Cancellation_Date__c)),
+    OR(
+        Cancellation_Date__c &lt; Order_Date__c,
+        Cancellation_Date__c &gt; TODAY(),
+        NOT(ISPICKVAL(Order_Status__c, &quot;Cancelled&quot;))
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Cancellation_Date__c</errorDisplayField>
+    <errorMessage>Cancellation Date must be between Order Date and today and can only be entered for cancelled orders.</errorMessage>
+</ValidationRule>

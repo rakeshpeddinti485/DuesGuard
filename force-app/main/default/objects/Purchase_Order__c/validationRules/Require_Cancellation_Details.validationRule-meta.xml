@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Cancellation_Details</fullName>
+    <active>true</active>
+    <description>Requires cancellation reason and cancellation date whenever a purchase order is cancelled.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Order_Status__c, &quot;Cancelled&quot;),
+    OR(
+        ISBLANK(Cancellation_Reason__c),
+        ISBLANK(Cancellation_Date__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Cancellation Reason and Cancellation Date are required when Order Status is Cancelled.</errorMessage>
+</ValidationRule>

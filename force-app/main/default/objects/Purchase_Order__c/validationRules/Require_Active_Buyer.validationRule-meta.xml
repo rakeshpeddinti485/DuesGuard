@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Active_Buyer</fullName>
+    <active>true</active>
+    <description>Prevents new purchase orders and new order commitments for inactive, suspended or closed buyers.</description>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Order_Status__c, &quot;Cancelled&quot;)),
+    NOT(ISPICKVAL(Buyer__r.Buyer_Status__c, &quot;Active&quot;)),
+    OR(
+        ISNEW(),
+        ISCHANGED(Buyer__c),
+        AND(
+            ISCHANGED(Order_Status__c),
+            OR(
+                ISPICKVAL(PRIORVALUE(Order_Status__c), &quot;Draft&quot;),
+                ISPICKVAL(PRIORVALUE(Order_Status__c), &quot;Cancelled&quot;)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Buyer__c</errorDisplayField>
+    <errorMessage>Purchase orders can only be initiated for buyers with Active status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Order_Date</fullName>
+    <active>true</active>
+    <description>Prevents purchase orders from being recorded with future order dates.</description>
+    <errorConditionFormula>Order_Date__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Order_Date__c</errorDisplayField>
+    <errorMessage>Order Date cannot be in the future.</errorMessage>
+</ValidationRule>
