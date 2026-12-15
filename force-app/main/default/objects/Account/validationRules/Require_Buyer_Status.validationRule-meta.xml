@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Buyer_Status</fullName>
+    <active>true</active>
+    <description>Ensures that every DuesGuard buyer has a defined business relationship status.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    ISBLANK(TEXT(Buyer_Status__c))
+)</errorConditionFormula>
+    <errorDisplayField>Buyer_Status__c</errorDisplayField>
+    <errorMessage>Select a Buyer Status before saving the record.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Written_Credit_Terms</fullName>
+    <active>true</active>
+    <description>Requires credit terms when a buyer has a written payment agreement.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    Written_Payment_Agreement__c,
+    ISBLANK(Credit_Terms_Days__c)
+)</errorConditionFormula>
+    <errorDisplayField>Credit_Terms_Days__c</errorDisplayField>
+    <errorMessage>Enter Credit Terms Days when a written payment agreement exists.</errorMessage>
+</ValidationRule>

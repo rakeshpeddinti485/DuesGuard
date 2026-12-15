@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Buyer_Risk_Score</fullName>
+    <active>true</active>
+    <description>Ensures that the calculated buyer risk score remains within the supported range of 0 to 100.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    NOT(ISBLANK(Buyer_Risk_Score__c)),
+    OR(
+        Buyer_Risk_Score__c &lt; 0,
+        Buyer_Risk_Score__c &gt; 100
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Buyer_Risk_Score__c</errorDisplayField>
+    <errorMessage>Buyer Risk Score must be between 0 and 100.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Negative_Financial_Values</fullName>
+    <active>true</active>
+    <description>Prevents negative outstanding amounts, overdue amounts, recoverable interest, overdue invoice counts and average payment delays.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    OR(
+        BLANKVALUE(Total_Outstanding_Amount__c, 0) &lt; 0,
+        BLANKVALUE(Total_Overdue_Amount__c, 0) &lt; 0,
+        BLANKVALUE(Total_Interest_Recoverable__c, 0) &lt; 0,
+        BLANKVALUE(Overdue_Invoice_Count__c, 0) &lt; 0,
+        BLANKVALUE(Average_Payment_Delay__c, 0) &lt; 0
+    )
+)</errorConditionFormula>
+    <errorMessage>Outstanding amounts, recoverable interest, overdue invoice counts and average payment delays cannot be negative.</errorMessage>
+</ValidationRule>

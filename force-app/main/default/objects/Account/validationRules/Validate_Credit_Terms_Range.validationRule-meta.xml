@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Credit_Terms_Range</fullName>
+    <active>true</active>
+    <description>Ensures that the default credit period for DuesGuard buyers is between 1 and 45 days when specified.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    NOT(ISBLANK(Credit_Terms_Days__c)),
+    OR(
+        Credit_Terms_Days__c &lt; 1,
+        Credit_Terms_Days__c &gt; 45
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Credit_Terms_Days__c</errorDisplayField>
+    <errorMessage>Credit Terms Days must be between 1 and 45.</errorMessage>
+</ValidationRule>

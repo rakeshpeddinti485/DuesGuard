@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Overdue_Amount</fullName>
+    <active>true</active>
+    <description>Ensures that the total overdue principal does not exceed the total outstanding principal of the buyer.</description>
+    <errorConditionFormula>AND(
+    DuesGuard_Buyer__c,
+    BLANKVALUE(Total_Overdue_Amount__c, 0) &gt;
+    BLANKVALUE(Total_Outstanding_Amount__c, 0)
+)</errorConditionFormula>
+    <errorDisplayField>Total_Overdue_Amount__c</errorDisplayField>
+    <errorMessage>Total Overdue Amount cannot exceed Total Outstanding Amount.</errorMessage>
+</ValidationRule>
