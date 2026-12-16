@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Allocation_Key</fullName>
+    <active>true</active>
+    <description>Ensures every new allocation has a unique transaction identifier for duplicate processing prevention and auditing.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    ISBLANK(TRIM(Allocation_Key__c))
+)</errorConditionFormula>
+    <errorDisplayField>Allocation_Key__c</errorDisplayField>
+    <errorMessage>Allocation Key is required for every new Payment Allocation record.</errorMessage>
+</ValidationRule>

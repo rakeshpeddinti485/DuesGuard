@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Reactivation</fullName>
+    <active>true</active>
+    <description>Ensures allocations are initially created as Active and prevents previously reversed allocations from being reactivated.</description>
+    <errorConditionFormula>OR(
+    AND(
+        ISNEW(),
+        NOT(
+            ISPICKVAL(
+                Allocation_Status__c,
+                &quot;Active&quot;
+            )
+        )
+    ),
+    AND(
+        NOT(ISNEW()),
+        ISCHANGED(Allocation_Status__c),
+        ISPICKVAL(
+            PRIORVALUE(Allocation_Status__c),
+            &quot;Reversed&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Allocation_Status__c</errorDisplayField>
+    <errorMessage>New allocations must be Active. Reversed allocations cannot be reactivated. Create a new allocation instead.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Same_Buyer</fullName>
+    <active>true</active>
+    <description>Ensures that an active Payment Allocation connects a Payment and Invoice belonging to the same buyer.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Allocation_Status__c, &quot;Active&quot;),
+    payment__r.Buyer__c &lt;&gt; invoice__r.Buyer__c
+)</errorConditionFormula>
+    <errorDisplayField>invoice__c</errorDisplayField>
+    <errorMessage>Payment and Invoice must belong to the same Buyer.</errorMessage>
+</ValidationRule>

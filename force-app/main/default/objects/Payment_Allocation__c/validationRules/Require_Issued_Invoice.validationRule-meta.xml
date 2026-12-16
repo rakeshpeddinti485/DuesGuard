@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Issued_Invoice</fullName>
+    <active>true</active>
+    <description>Ensures that active principal and interest allocations are made only against issued invoices.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Allocation_Status__c, &quot;Active&quot;),
+    NOT(
+        ISPICKVAL(
+            invoice__r.Invoice_Status__c,
+            &quot;Issued&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>invoice__c</errorDisplayField>
+    <errorMessage>Payment allocations can only be applied to Issued invoices.</errorMessage>
+</ValidationRule>

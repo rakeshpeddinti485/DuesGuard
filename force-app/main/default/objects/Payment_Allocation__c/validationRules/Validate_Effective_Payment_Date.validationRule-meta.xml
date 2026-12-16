@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Effective_Payment_Date</fullName>
+    <active>true</active>
+    <description>Ensures a new allocation captures the effective date of the associated Payment record.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    OR(
+        ISBLANK(Effective_Payment_Date__c),
+        Effective_Payment_Date__c &gt; TODAY(),
+        Effective_Payment_Date__c &lt;&gt;
+        payment__r.Payment_Date__c
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Effective_Payment_Date__c</errorDisplayField>
+    <errorMessage>Effective Payment Date must match the associated Payment Date and cannot be in the future.</errorMessage>
+</ValidationRule>

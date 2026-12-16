@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Allocation_Modification</fullName>
+    <active>true</active>
+    <description>Protects the original financial amounts, relationships, processing dates and allocation identifiers after an allocation record is created.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISCHANGED(payment__c),
+        ISCHANGED(invoice__c),
+        ISCHANGED(Principal_Allocated_Amount__c),
+        ISCHANGED(Interest_Allocated_Amount__c),
+        ISCHANGED(Allocation_Date__c),
+        ISCHANGED(Effective_Payment_Date__c),
+        ISCHANGED(Allocation_Sequence__c),
+        ISCHANGED(Allocation_Key__c),
+        ISCHANGED(Allocation_Preference__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Original payment allocation details cannot be modified. Reverse the existing allocation and create a new allocation if correction is required</errorMessage>
+</ValidationRule>

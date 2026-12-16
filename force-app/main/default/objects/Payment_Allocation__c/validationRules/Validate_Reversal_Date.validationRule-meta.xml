@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Reversal_Date</fullName>
+    <active>true</active>
+    <description>Ensures reversal dates are not earlier than the effective payment date or in the future and are entered only for reversed allocations</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Reversal_Date__c)),
+    OR(
+        Reversal_Date__c &lt; Effective_Payment_Date__c,
+        Reversal_Date__c &gt; TODAY(),
+        NOT(
+            ISPICKVAL(
+                Allocation_Status__c,
+                &quot;Reversed&quot;
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Reversal_Date__c</errorDisplayField>
+    <errorMessage>Reversal Date must be on or after Effective Payment Date, cannot be in the future and is allowed only for Reversed allocations.</errorMessage>
+</ValidationRule>

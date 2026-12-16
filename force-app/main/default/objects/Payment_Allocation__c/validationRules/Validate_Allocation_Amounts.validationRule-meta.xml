@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Allocation_Amounts</fullName>
+    <active>true</active>
+    <description>Ensures principal and interest allocations are non-negative and their combined amount is greater than zero.</description>
+    <errorConditionFormula>OR(
+    BLANKVALUE(Principal_Allocated_Amount__c, 0) &lt; 0,
+    BLANKVALUE(Interest_Allocated_Amount__c, 0) &lt; 0,
+    (
+        BLANKVALUE(Principal_Allocated_Amount__c, 0) +
+        BLANKVALUE(Interest_Allocated_Amount__c, 0)
+    ) &lt;= 0
+)</errorConditionFormula>
+    <errorMessage>Principal and Interest Allocated Amounts cannot be negative, and Total Allocated Amount must be greater than zero.</errorMessage>
+</ValidationRule>

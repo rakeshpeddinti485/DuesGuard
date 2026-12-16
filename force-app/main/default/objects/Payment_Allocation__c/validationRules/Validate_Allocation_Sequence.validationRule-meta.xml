@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Allocation_Sequence</fullName>
+    <active>true</active>
+    <description>Ensures every payment allocation has a positive FIFO processing sequence number.</description>
+    <errorConditionFormula>OR(
+    ISBLANK(Allocation_Sequence__c),
+    Allocation_Sequence__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Allocation_Sequence__c</errorDisplayField>
+    <errorMessage>Allocation Sequence must be greater than zero.</errorMessage>
+</ValidationRule>

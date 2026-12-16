@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Allocation_Preference</fullName>
+    <active>true</active>
+    <description>Ensures that a new allocation captures its parent payment&apos;s allocation preference, respects Principal Only and Interest Only restrictions, and applies statutory interest only to eligible invoices.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    OR(
+        ISBLANK(TEXT(Allocation_Preference__c)),
+
+        TEXT(Allocation_Preference__c) &lt;&gt;
+        TEXT(payment__r.Allocation_Preference__c),
+
+        AND(
+            ISPICKVAL(
+                Allocation_Preference__c,
+                &quot;Principal Only&quot;
+            ),
+            BLANKVALUE(
+                Interest_Allocated_Amount__c, 0
+            ) &gt; 0
+        ),
+
+        AND(
+            ISPICKVAL(
+                Allocation_Preference__c,
+                &quot;Interest Only&quot;
+            ),
+            BLANKVALUE(
+                Principal_Allocated_Amount__c, 0
+            ) &gt; 0
+        ),
+
+        AND(
+            NOT(
+                invoice__r.Statutory_Interest_Applicable__c
+            ),
+            BLANKVALUE(
+                Interest_Allocated_Amount__c, 0
+            ) &gt; 0
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Allocation_Preference__c</errorDisplayField>
+    <errorMessage>Allocation Preference must match the Payment preference. Principal and interest amounts must comply with the selected policy and invoice eligibility.</errorMessage>
+</ValidationRule>

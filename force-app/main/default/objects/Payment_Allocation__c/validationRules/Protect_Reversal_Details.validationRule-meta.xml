@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protect_Reversal_Details</fullName>
+    <active>true</active>
+    <description>Prevents changes to the original reversal date and reason after an allocation has been reversed.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    ISPICKVAL(
+        PRIORVALUE(Allocation_Status__c),
+        &quot;Reversed&quot;
+    ),
+    OR(
+        ISCHANGED(Reversal_Date__c),
+        ISCHANGED(Reversal_Reason__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Reversal Date and Reversal Reason cannot be modified after an allocation has been reversed.</errorMessage>
+</ValidationRule>
