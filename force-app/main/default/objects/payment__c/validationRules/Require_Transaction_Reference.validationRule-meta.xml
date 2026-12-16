@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Transaction_Reference</fullName>
+    <active>true</active>
+    <description>Requires a transaction or payment instrument reference for cleared and reversed non-cash payments using supported banking methods.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Payment_Status__c, &quot;Cleared&quot;),
+        ISPICKVAL(Payment_Status__c, &quot;Reversed&quot;)
+    ),
+    OR(
+        ISPICKVAL(Payment_Method__c, &quot;NEFT&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;RTGS&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;IMPS&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;UPI&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;Cheque&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;Bank Transfer&quot;),
+        ISPICKVAL(Payment_Method__c, &quot;Demand Draft&quot;)
+    ),
+    ISBLANK(TRIM(Transaction_Reference__c))
+)</errorConditionFormula>
+    <errorDisplayField>Transaction_Reference__c</errorDisplayField>
+    <errorMessage>Enter the transaction reference for this payment method before marking the payment as Cleared.</errorMessage>
+</ValidationRule>

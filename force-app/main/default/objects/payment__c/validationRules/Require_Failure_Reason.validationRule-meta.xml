@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Failure_Reason</fullName>
+    <active>true</active>
+    <description>Requires an explanation whenever a payment is marked Failed.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Failed&quot;),
+    ISBLANK(Failure_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Failure_Reason__c</errorDisplayField>
+    <errorMessage>Enter Failure Reason when Payment Status is Failed.</errorMessage>
+</ValidationRule>

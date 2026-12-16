@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Reversal_Date</fullName>
+    <active>true</active>
+    <description>Ensures the reversal date is not earlier than payment or clearance dates, is not in the future and is entered only for reversed payments.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Reversal_Date__c)),
+    OR(
+        Reversal_Date__c &lt; Payment_Date__c,
+        AND(
+            NOT(ISBLANK(Cleared_Date__c)),
+            Reversal_Date__c &lt; Cleared_Date__c
+        ),
+        Reversal_Date__c &gt; TODAY(),
+        NOT(ISPICKVAL(Payment_Status__c, &quot;Reversed&quot;))
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Reversal_Date__c</errorDisplayField>
+    <errorMessage>Reversal Date must be on or after the Cleared Date, cannot be in the future and is allowed only for Reversed payments.</errorMessage>
+</ValidationRule>

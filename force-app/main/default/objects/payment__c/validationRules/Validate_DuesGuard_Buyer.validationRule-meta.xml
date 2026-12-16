@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_DuesGuard_Buyer</fullName>
+    <active>true</active>
+    <description>Ensures payments are associated only with accounts registered as DuesGuard buyers.</description>
+    <errorConditionFormula>NOT(Buyer__r.DuesGuard_Buyer__c)</errorConditionFormula>
+    <errorDisplayField>Buyer__c</errorDisplayField>
+    <errorMessage>Select an Account registered as a DuesGuard Buyer.</errorMessage>
+</ValidationRule>

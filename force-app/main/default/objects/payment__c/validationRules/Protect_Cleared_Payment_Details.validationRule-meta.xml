@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protect_Cleared_Payment_Details</fullName>
+    <active>true</active>
+    <description>Prevents modification of core financial transaction details after a payment has been cleared or reversed.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISPICKVAL(
+            PRIORVALUE(Payment_Status__c),
+            &quot;Cleared&quot;
+        ),
+        ISPICKVAL(
+            PRIORVALUE(Payment_Status__c),
+            &quot;Reversed&quot;
+        )
+    ),
+    OR(
+        ISCHANGED(Buyer__c),
+        ISCHANGED(Payment_Reference_Number__c),
+        ISCHANGED(Payment_Date__c),
+        ISCHANGED(Payment_Amount__c),
+        ISCHANGED(Payment_Method__c),
+        ISCHANGED(Transaction_Reference__c),
+        ISCHANGED(Cleared_Date__c),
+        ISCHANGED(Allocation_Preference__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Core payment details cannot be modified after clearance or reversal. Use an authorized correction or reversal process.</errorMessage>
+</ValidationRule>

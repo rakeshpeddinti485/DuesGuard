@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Clearance_Details</fullName>
+    <active>true</active>
+    <description>Requires a clearance date for cleared and previously cleared payments that have been reversed.</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Payment_Status__c, &quot;Cleared&quot;),
+        ISPICKVAL(Payment_Status__c, &quot;Reversed&quot;)
+    ),
+    ISBLANK(Cleared_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Cleared_Date__c</errorDisplayField>
+    <errorMessage>Cleared Date is required when Payment Status is Cleared or Reversed.</errorMessage>
+</ValidationRule>
