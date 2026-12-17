@@ -162,6 +162,6 @@
     </nameField>
     <pluralLabel>Follow-up Logs</pluralLabel>
     <searchLayouts></searchLayouts>
-    <sharingModel>ReadWrite</sharingModel>
+    <sharingModel>Private</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

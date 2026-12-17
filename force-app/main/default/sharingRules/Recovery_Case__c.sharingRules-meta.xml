@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>DG6_Recovery_Case_To_Audit</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>DG6_Recovery_Case_To_Audit</label>
+        <sharedTo>
+            <role>DG6_Auditor</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>DG6_Manager</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

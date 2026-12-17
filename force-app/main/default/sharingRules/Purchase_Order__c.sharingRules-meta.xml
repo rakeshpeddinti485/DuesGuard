@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>DG6_PO_To_Collections</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>DG6_PO_To_Collections</label>
+        <sharedTo>
+            <role>DG6_Collections</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>DG6_Operations</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>DG6_PO_To_Finance</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Allows Finance users to view purchase orders owned by Operations users.</description>
+        <label>DG6 PO To Finance</label>
+        <sharedTo>
+            <role>DG6_Finance</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>DG6_Operations</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>DG6_Purchase_Order_To_Audit</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>DG6_Purchase_Order_To_Audit</label>
+        <sharedTo>
+            <role>DG6_Auditor</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>DG6_Manager</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
