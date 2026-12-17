@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Account-Account Layout</members>
+        <members>Purchase_Order__c-Purchase Order Layout</members>
+        <members>Invoice__c-Invoice Layout</members>
+        <members>payment__c-Payment Layout</members>
+        <members>Payment_Allocation__c-Payment Allocation Layout</members>
+        <members>Follow_up_Log__c-Follow-up Log Layout</members>
+        <members>Recovery_Case__c-Recovery Case Layout</members>
+        <members>DG_Interest_Policy__mdt-DG Interest Policy Layout</members>
+        <members>DG_Reminder_Policy__mdt-DG Reminder Policy Layout</members>
+        <members>DG_Risk_Policy__mdt-DG Risk Policy Layout</members>
+        <name>Layout</name>
+    </types>
+    <version>68.0</version>
+</Package>
