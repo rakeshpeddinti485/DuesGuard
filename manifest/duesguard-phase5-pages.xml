@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types>
+    <members>DG_Account_Record_Page</members>
+    <members>DG_Invoice_Record_Page</members>
+    <members>DG_Payment_Record_Page</members>
+    <members>DG_Recovery_Record_Page</members>
+    <name>FlexiPage</name>
+  </types>
+  <version>68.0</version>
+</Package>

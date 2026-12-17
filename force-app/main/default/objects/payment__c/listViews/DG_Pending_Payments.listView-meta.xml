@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Pending_Payments</fullName>
+    <columns>NAME</columns>
+    <columns>Buyer__c</columns>
+    <columns>Payment_Date__c</columns>
+    <columns>Payment_Amount__c</columns>
+    <columns>Payment_Status__c</columns>
+    <columns>Unallocated_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Payment_Status__c</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <label>DG Pending Payments</label>
+</ListView>

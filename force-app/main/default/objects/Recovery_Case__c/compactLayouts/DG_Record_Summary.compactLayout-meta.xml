@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Record_Summary</fullName>
+    <fields>Name</fields>
+    <fields>Buyer__c</fields>
+    <fields>Case_Status__c</fields>
+    <fields>Priority__c</fields>
+    <fields>Total_Recoverable_Amount__c</fields>
+    <fields>Next_Action_Date__c</fields>
+    <label>DuesGuard Record Summary</label>
+</CompactLayout>

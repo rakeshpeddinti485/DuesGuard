@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Critical_Recovery</fullName>
+    <columns>NAME</columns>
+    <columns>Buyer__c</columns>
+    <columns>Case_Status__c</columns>
+    <columns>Priority__c</columns>
+    <columns>Total_Recoverable_Amount__c</columns>
+    <columns>Next_Action_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Priority__c</field>
+        <operation>equals</operation>
+        <value>Critical</value>
+    </filters>
+    <label>DG Critical Recovery</label>
+</ListView>

@@ -141,7 +141,7 @@
         <type>Default</type>
     </actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>DG_Record_Summary</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description>Manages overdue receivables recovery, collection escalation, statutory interest claims, legal case references, supporting evidence and recovery resolution for outstanding buyer invoices.</description>
     <enableActivities>true</enableActivities>

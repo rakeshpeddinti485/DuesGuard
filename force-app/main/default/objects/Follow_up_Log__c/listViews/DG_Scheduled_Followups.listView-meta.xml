@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Scheduled_Followups</fullName>
+    <columns>NAME</columns>
+    <columns>Buyer__c</columns>
+    <columns>Follow_up_Status__c</columns>
+    <columns>Scheduled_Date_and_Time__c</columns>
+    <columns>Follow_up_Outcome__c</columns>
+    <columns>Next_Follow_up_Date_and_Time__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Follow_up_Status__c</field>
+        <operation>equals</operation>
+        <value>Scheduled</value>
+    </filters>
+    <label>DG Scheduled Follow-ups</label>
+</ListView>

@@ -141,7 +141,7 @@
         <type>Default</type>
     </actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>DG_Record_Summary</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description>Manages buyer invoices, statutory payment deadlines, outstanding balances, interest recovery, payment status and write-off requests.</description>
     <enableActivities>true</enableActivities>

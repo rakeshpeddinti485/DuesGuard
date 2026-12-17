@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Overdue_Followups</fullName>
+    <columns>NAME</columns>
+    <columns>Buyer__c</columns>
+    <columns>Follow_up_Status__c</columns>
+    <columns>Scheduled_Date_and_Time__c</columns>
+    <columns>Follow_up_Outcome__c</columns>
+    <columns>Next_Follow_up_Date_and_Time__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Overdue_Follow_up__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>DG Overdue Follow-ups</label>
+</ListView>

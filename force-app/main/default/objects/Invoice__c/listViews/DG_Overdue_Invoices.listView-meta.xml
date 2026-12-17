@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Overdue_Invoices</fullName>
+    <columns>NAME</columns>
+    <columns>Buyer__c</columns>
+    <columns>Payment_Due_Date__c</columns>
+    <columns>Outstanding_Amount__c</columns>
+    <columns>Interest_Recoverable__c</columns>
+    <columns>Payment_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Invoice_Status__c</field>
+        <operation>equals</operation>
+        <value>Issued</value>
+    </filters>
+    <filters>
+        <field>Days_Overdue__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Outstanding_Amount__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <label>DG Overdue Principal</label>
+</ListView>

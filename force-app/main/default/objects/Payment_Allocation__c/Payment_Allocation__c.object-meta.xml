@@ -141,7 +141,7 @@
         <type>Default</type>
     </actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>DG_Record_Summary</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description>Stores payment-to-invoice allocations, including principal and interest amounts, FIFO processing sequence, effective payment dates and reversal history. Supports partial payments and maintains an auditable financial transaction ledger.</description>
     <enableActivities>false</enableActivities>

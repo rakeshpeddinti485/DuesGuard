@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Record_Summary</fullName>
+    <fields>Name</fields>
+    <fields>payment__c</fields>
+    <fields>invoice__c</fields>
+    <fields>Allocation_Status__c</fields>
+    <fields>Total_Allocated_Amount__c</fields>
+    <fields>Effective_Payment_Date__c</fields>
+    <label>DuesGuard Record Summary</label>
+</CompactLayout>

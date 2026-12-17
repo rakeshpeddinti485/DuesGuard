@@ -141,7 +141,7 @@
         <type>Default</type>
     </actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>DG_Record_Summary</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description>Manages buyer payments, transaction references, principal and interest allocations, unallocated balances and payment reversals.</description>
     <enableActivities>true</enableActivities>
