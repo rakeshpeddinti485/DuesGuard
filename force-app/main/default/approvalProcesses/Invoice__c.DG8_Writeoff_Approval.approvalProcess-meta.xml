@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+ <active>false</active>
+ <allowRecall>false</allowRecall>
+ <allowedSubmitters><submitter>DG6_Finance</submitter><type>role</type></allowedSubmitters>
+ <approvalPageFields><field>Name</field><field>Invoice_Reference_Number__c</field><field>Outstanding_Amount__c</field><field>Interest_Recoverable__c</field><field>Requested_Principal_Write_Off__c</field><field>Requested_Interest_Write_Off__c</field><field>Write_Off_Reason__c</field></approvalPageFields>
+ <approvalStep><allowDelegate>false</allowDelegate><assignedApprover><approver><name>duesguard.manager.00dg800000qllmqeaf@example.com</name><type>user</type></approver><whenMultipleApprovers>FirstResponse</whenMultipleApprovers></assignedApprover><label>Manager Review</label><name>Manager_Review</name></approvalStep>
+ <description>Manager review of an invoice write-off request. Approval records a decision only; posting financial write-offs requires a reviewed separate operation.</description>
+ <entryCriteria><formula>AND(ISPICKVAL(Invoice_Status__c,"Issued"), OR(ISPICKVAL(Write_Off_Status__c,"Not Requested"), ISPICKVAL(Write_Off_Status__c,"Rejected"), ISPICKVAL(Write_Off_Status__c,"Withdrawn")), NOT(ISBLANK(Write_Off_Reason__c)), BLANKVALUE(Requested_Principal_Write_Off__c,0) &gt;= 0, BLANKVALUE(Requested_Interest_Write_Off__c,0) &gt;= 0, BLANKVALUE(Requested_Principal_Write_Off__c,0)+BLANKVALUE(Requested_Interest_Write_Off__c,0)&gt;0, BLANKVALUE(Requested_Principal_Write_Off__c,0)&lt;=Outstanding_Amount__c, BLANKVALUE(Requested_Interest_Write_Off__c,0)&lt;=Interest_Recoverable__c)</formula></entryCriteria>
+ <finalApprovalActions><action><name>DG8_Writeoff_Approved</name><type>FieldUpdate</type></action></finalApprovalActions>
+ <finalApprovalRecordLock>false</finalApprovalRecordLock>
+ <finalRejectionActions><action><name>DG8_Writeoff_Rejected</name><type>FieldUpdate</type></action></finalRejectionActions>
+ <finalRejectionRecordLock>false</finalRejectionRecordLock>
+ <initialSubmissionActions><action><name>DG8_Writeoff_Pending</name><type>FieldUpdate</type></action></initialSubmissionActions>
+ <label>DG8 Invoice Write-off Approval</label>
+ <recordEditability>AdminOnly</recordEditability>
+ <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

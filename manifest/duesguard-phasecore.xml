@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>DG10Interest</members>
+        <members>DG10InterestTest</members>
+        <members>DG7Seed</members>
+        <members>DG7SeedTest</members>
+        <members>DG8Reminders</members>
+        <members>DG8RemindersTest</members>
+        <members>DG8Rollups</members>
+        <members>DG8RollupsTest</members>
+        <members>DG9FIFO</members>
+        <members>DG9FIFOTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>DG8_Recovery_Active_Key</members>
+        <name>Flow</name>
+    </types>
+    <version>68.0</version>
+</Package>

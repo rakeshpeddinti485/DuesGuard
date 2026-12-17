@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Set_Active_Key</name><label>Set Active Key</label><locationX>176</locationX><locationY>240</locationY>
+        <assignmentItems><assignToReference>$Record.Active_Case_Key__c</assignToReference><operator>Assign</operator><value><elementReference>ActiveKey</elementReference></value></assignmentItems>
+    </assignments>
+    <description>Release the active case key on closure and populate the invoice key when missing. Existing nonblank active keys are preserved.</description>
+    <environments>Default</environments>
+    <formulas><name>ActiveKey</name><dataType>String</dataType><expression>IF(ISPICKVAL({!$Record.Case_Status__c}, "Closed"), "", IF(ISBLANK({!$Record.Active_Case_Key__c}), {!$Record.Invoice__c}, {!$Record.Active_Case_Key__c}))</expression></formulas>
+    <interviewLabel>DG8 Recovery Active Key {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DG8 Recovery Active Key</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start><locationX>50</locationX><locationY>0</locationY><connector><targetReference>Set_Active_Key</targetReference></connector><object>Recovery_Case__c</object><recordTriggerType>CreateAndUpdate</recordTriggerType><triggerType>RecordBeforeSave</triggerType></start>
+    <status>Draft</status>
+</Flow>
