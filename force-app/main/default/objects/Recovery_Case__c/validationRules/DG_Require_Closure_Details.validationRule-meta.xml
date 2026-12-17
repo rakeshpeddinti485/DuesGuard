@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Closure_Details</fullName>
+    <active>true</active>
+    <description>Closed cases need closure date, notes and nonpending resolution.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Case_Status__c,&quot;Closed&quot;), OR(ISBLANK(Case_Closed_Date__c), ISBLANK(Closure_Notes__c), ISBLANK(TEXT(Resolution_Outcome__c)), ISPICKVAL(Resolution_Outcome__c,&quot;Pending&quot;)))</errorConditionFormula>
+    <errorMessage>Closed cases require a closure date, closure notes and final resolution outcome.</errorMessage>
+</ValidationRule>

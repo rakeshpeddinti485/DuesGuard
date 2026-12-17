@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Match_Invoice_Buyer</fullName>
+    <active>true</active>
+    <description>Linked Invoice must belong to the selected buyer.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(invoice__c)), invoice__r.Buyer__c &lt;&gt; Buyer__c)</errorConditionFormula>
+    <errorDisplayField>invoice__c</errorDisplayField>
+    <errorMessage>Invoice must belong to the selected buyer.</errorMessage>
+</ValidationRule>

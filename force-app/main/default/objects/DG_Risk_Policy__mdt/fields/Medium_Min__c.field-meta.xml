@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medium_Min__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Medium Minimum</label>
+    <precision>8</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

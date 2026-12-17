@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Payment_Promise</fullName>
+    <active>true</active>
+    <description>Require date and positive amount for a promised payment; reject any negative promised amount.</description>
+    <errorConditionFormula>OR(BLANKVALUE(Promised_Payment_Amount__c,0) &lt; 0, AND(ISPICKVAL(Follow_up_Outcome__c,&quot;Promised Payment&quot;), OR(ISBLANK(Promised_Payment_Date__c), BLANKVALUE(Promised_Payment_Amount__c,0) &lt;= 0)))</errorConditionFormula>
+    <errorMessage>Enter a valid promise date and positive promised amount.</errorMessage>
+</ValidationRule>

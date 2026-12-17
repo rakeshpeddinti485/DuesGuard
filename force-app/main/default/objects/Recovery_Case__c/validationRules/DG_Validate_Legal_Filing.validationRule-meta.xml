@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Legal_Filing</fullName>
+    <active>true</active>
+    <description>A recorded filing needs a reference and valid date; filing may be historical.</description>
+    <errorConditionFormula>OR(AND(NOT(ISBLANK(Legal_Filing_Date__c)), OR(Legal_Filing_Date__c &gt; TODAY(), ISBLANK(TRIM(Legal_Case_Reference__c)))), AND(NOT(ISBLANK(TRIM(Legal_Case_Reference__c))), ISBLANK(Legal_Filing_Date__c)))</errorConditionFormula>
+    <errorMessage>Provide both Legal Case Reference and a nonfuture Legal Filing Date.</errorMessage>
+</ValidationRule>

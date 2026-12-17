@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Filing_Evidence</fullName>
+    <active>true</active>
+    <description>MSEFC Filing stage requires filing date and reference.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Escalation_Stage__c,&quot;MSEFC Filing&quot;), OR(ISBLANK(Legal_Filing_Date__c), ISBLANK(TRIM(Legal_Case_Reference__c))))</errorConditionFormula>
+    <errorMessage>MSEFC Filing requires the actual filing date and reference.</errorMessage>
+</ValidationRule>

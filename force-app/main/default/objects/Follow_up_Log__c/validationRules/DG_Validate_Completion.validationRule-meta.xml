@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Completion</fullName>
+    <active>true</active>
+    <description>Require completion time for Completed records; reject future completion or a completion timestamp on other statuses.</description>
+    <errorConditionFormula>OR(AND(ISPICKVAL(Follow_up_Status__c,&quot;Completed&quot;), ISBLANK(Completed_At__c)), AND(NOT(ISBLANK(Completed_At__c)), OR(Completed_At__c &gt; NOW(), NOT(ISPICKVAL(Follow_up_Status__c,&quot;Completed&quot;)))))</errorConditionFormula>
+    <errorDisplayField>Completed_At__c</errorDisplayField>
+    <errorMessage>Completion time is required for Completed follow-ups only and cannot be in the future.</errorMessage>
+</ValidationRule>

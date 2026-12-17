@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Issued_Invoice</fullName>
+    <active>true</active>
+    <description>Open recovery cases must refer to issued invoices. Closed history is retained.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Case_Status__c,&quot;Closed&quot;)), NOT(ISPICKVAL(invoice__r.Invoice_Status__c,&quot;Issued&quot;)))</errorConditionFormula>
+    <errorDisplayField>invoice__c</errorDisplayField>
+    <errorMessage>An active Recovery Case requires an Issued invoice.</errorMessage>
+</ValidationRule>

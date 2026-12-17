@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Proposed score: four independent flags, 25 points each; capped at 100. Review before production.</description>
+    <label>DG Risk Policy</label>
+    <pluralLabel>DG Risk Policy Records</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

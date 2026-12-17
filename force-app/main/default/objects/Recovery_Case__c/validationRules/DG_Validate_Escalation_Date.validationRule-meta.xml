@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Escalation_Date</fullName>
+    <active>true</active>
+    <description>Last escalation date must be between opening and today.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Last_Escalation_Date__c)), OR(Last_Escalation_Date__c &lt; Case_Opened_Date__c, Last_Escalation_Date__c &gt; TODAY()))</errorConditionFormula>
+    <errorDisplayField>Last_Escalation_Date__c</errorDisplayField>
+    <errorMessage>Last Escalation Date must be between case opening and today.</errorMessage>
+</ValidationRule>

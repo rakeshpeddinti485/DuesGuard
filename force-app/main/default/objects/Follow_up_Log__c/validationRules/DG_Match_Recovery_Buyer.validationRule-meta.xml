@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Match_Recovery_Buyer</fullName>
+    <active>true</active>
+    <description>Linked Recovery must belong to the selected buyer.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Recovery_Case__c)), Recovery_Case__r.Buyer__c &lt;&gt; Buyer__c)</errorConditionFormula>
+    <errorDisplayField>Recovery_Case__c</errorDisplayField>
+    <errorMessage>Recovery must belong to the selected buyer.</errorMessage>
+</ValidationRule>

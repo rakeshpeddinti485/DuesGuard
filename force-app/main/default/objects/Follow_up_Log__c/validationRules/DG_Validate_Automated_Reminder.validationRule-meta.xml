@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Automated_Reminder</fullName>
+    <active>true</active>
+    <description>Require invoice, milestone and unique reminder key for automated reminders.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Follow_up_Type__c,&quot;Automated Reminder&quot;), OR(ISBLANK(invoice__c), ISBLANK(TEXT(Reminder_Milestone__c)), ISPICKVAL(Reminder_Milestone__c,&quot;Not Applicable&quot;), ISBLANK(TRIM(Reminder_Key__c))))</errorConditionFormula>
+    <errorMessage>Automated reminders require an Invoice, Reminder Milestone and Reminder Key.</errorMessage>
+</ValidationRule>

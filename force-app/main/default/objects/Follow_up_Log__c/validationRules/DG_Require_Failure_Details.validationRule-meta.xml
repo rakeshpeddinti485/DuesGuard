@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Failure_Details</fullName>
+    <active>true</active>
+    <description>Require explanation when a follow-up fails.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Follow_up_Status__c,&quot;Failed&quot;), ISBLANK(Failure_Details__c))</errorConditionFormula>
+    <errorDisplayField>Failure_Details__c</errorDisplayField>
+    <errorMessage>Enter Failure Details when status is Failed.</errorMessage>
+</ValidationRule>

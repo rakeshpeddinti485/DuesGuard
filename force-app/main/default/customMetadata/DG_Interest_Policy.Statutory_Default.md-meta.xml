@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Statutory Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Rate_Multiplier__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Rests_Per_Year__c</field>
+        <value xsi:type="xsd:double">12</value>
+    </values>
+    <values>
+        <field>No_Agreement_Days__c</field>
+        <value xsi:type="xsd:double">15</value>
+    </values>
+    <values>
+        <field>Max_Agreement_Days__c</field>
+        <value xsi:type="xsd:double">45</value>
+    </values>
+    <values>
+        <field>Enabled__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+</CustomMetadata>

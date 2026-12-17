@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Clear_Closed_Case_Key</fullName>
+    <active>true</active>
+    <description>A closed case must release its active case key.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Case_Status__c,&quot;Closed&quot;), NOT(ISBLANK(Active_Case_Key__c)))</errorConditionFormula>
+    <errorDisplayField>Active_Case_Key__c</errorDisplayField>
+    <errorMessage>Clear Active Case Key when closing the case.</errorMessage>
+</ValidationRule>

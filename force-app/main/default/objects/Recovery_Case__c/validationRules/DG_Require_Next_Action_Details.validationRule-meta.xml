@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Next_Action_Details</fullName>
+    <active>true</active>
+    <description>A planned next action needs an explanation.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Case_Status__c,&quot;Closed&quot;)), NOT(ISBLANK(Next_Action_Date__c)), ISBLANK(Next_Action_Details__c))</errorConditionFormula>
+    <errorDisplayField>Next_Action_Details__c</errorDisplayField>
+    <errorMessage>Enter Next Action Details when a next action date is specified.</errorMessage>
+</ValidationRule>

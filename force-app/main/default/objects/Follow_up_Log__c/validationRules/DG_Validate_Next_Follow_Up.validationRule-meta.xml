@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Next_Follow_Up</fullName>
+    <active>true</active>
+    <description>Next follow-up must follow completion, or scheduled time when completion is absent.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Next_Follow_up_Date_and_Time__c)), OR(AND(NOT(ISBLANK(Completed_At__c)), Next_Follow_up_Date_and_Time__c &lt;= Completed_At__c), AND(ISBLANK(Completed_At__c), NOT(ISBLANK(Scheduled_Date_and_Time__c)), Next_Follow_up_Date_and_Time__c &lt;= Scheduled_Date_and_Time__c)))</errorConditionFormula>
+    <errorDisplayField>Next_Follow_up_Date_and_Time__c</errorDisplayField>
+    <errorMessage>Next Follow-up must be later than the completion or scheduled time.</errorMessage>
+</ValidationRule>

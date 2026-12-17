@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Overdue_Ratio_Percent__c</field>
+        <value xsi:type="xsd:double">50</value>
+    </values>
+    <values>
+        <field>Overdue_Invoice_Count__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Average_Delay_Days__c</field>
+        <value xsi:type="xsd:double">15</value>
+    </values>
+    <values>
+        <field>Oldest_Overdue_Days__c</field>
+        <value xsi:type="xsd:double">45</value>
+    </values>
+    <values>
+        <field>Points_Per_Flag__c</field>
+        <value xsi:type="xsd:double">25</value>
+    </values>
+    <values>
+        <field>Medium_Min__c</field>
+        <value xsi:type="xsd:double">25</value>
+    </values>
+    <values>
+        <field>High_Min__c</field>
+        <value xsi:type="xsd:double">50</value>
+    </values>
+    <values>
+        <field>Critical_Min__c</field>
+        <value xsi:type="xsd:double">75</value>
+    </values>
+    <values>
+        <field>Credit_Hold_Min__c</field>
+        <value xsi:type="xsd:double">75</value>
+    </values>
+    <values>
+        <field>Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+</CustomMetadata>

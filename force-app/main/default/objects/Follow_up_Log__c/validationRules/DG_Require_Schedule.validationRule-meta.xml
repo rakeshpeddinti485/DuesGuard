@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Require_Schedule</fullName>
+    <active>true</active>
+    <description>Require scheduled time for Scheduled and In Progress records.</description>
+    <errorConditionFormula>AND(OR(ISPICKVAL(Follow_up_Status__c,&quot;Scheduled&quot;), ISPICKVAL(Follow_up_Status__c,&quot;In Progress&quot;)), ISBLANK(Scheduled_Date_and_Time__c))</errorConditionFormula>
+    <errorDisplayField>Scheduled_Date_and_Time__c</errorDisplayField>
+    <errorMessage>Scheduled Date and Time is required.</errorMessage>
+</ValidationRule>

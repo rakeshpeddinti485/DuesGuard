@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Closed_Date</fullName>
+    <active>true</active>
+    <description>Closure date must be between opening and today and only appear on closed cases.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Case_Closed_Date__c)), OR(Case_Closed_Date__c &lt; Case_Opened_Date__c, Case_Closed_Date__c &gt; TODAY(), NOT(ISPICKVAL(Case_Status__c,&quot;Closed&quot;))))</errorConditionFormula>
+    <errorDisplayField>Case_Closed_Date__c</errorDisplayField>
+    <errorMessage>Case Closed Date must be valid and used only for Closed cases.</errorMessage>
+</ValidationRule>

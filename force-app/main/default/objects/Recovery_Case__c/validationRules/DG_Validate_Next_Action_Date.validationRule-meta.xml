@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Next_Action_Date</fullName>
+    <active>true</active>
+    <description>Next action cannot precede case opening. Overdue next actions remain valid.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Next_Action_Date__c)), Next_Action_Date__c &lt; Case_Opened_Date__c)</errorConditionFormula>
+    <errorDisplayField>Next_Action_Date__c</errorDisplayField>
+    <errorMessage>Next Action Date cannot precede Case Opened Date.</errorMessage>
+</ValidationRule>

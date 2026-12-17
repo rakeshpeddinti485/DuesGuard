@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DG_Validate_Overdue_Snapshot</fullName>
+    <active>true</active>
+    <description>Prevent negative days overdue snapshot.</description>
+    <errorConditionFormula>BLANKVALUE(Days_Overdue_at_Follow_up__c,0) &lt; 0</errorConditionFormula>
+    <errorDisplayField>Days_Overdue_at_Follow_up__c</errorDisplayField>
+    <errorMessage>Days Overdue at Follow-up cannot be negative.</errorMessage>
+</ValidationRule>
