@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Invoice__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>DuesGuard Outstanding Invoice Ageing reporting fields</description>
+    <label>DG14 Outstanding Invoice Ageing</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Invoice_Reference_Number__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Payment_Due_Date__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Ageing_Bucket__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Days_Overdue__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Outstanding_Amount__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Interest_Recoverable__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Invoice_Status__c</field>
+            <table>Invoice__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Invoice__c</table>
+        </columns>
+        <masterLabel>Outstanding Invoice Ageing</masterLabel>
+    </sections>
+</ReportType>

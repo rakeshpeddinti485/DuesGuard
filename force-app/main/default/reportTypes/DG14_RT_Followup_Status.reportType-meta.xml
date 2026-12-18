@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Follow_up_Log__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>DuesGuard Follow-up Status reporting fields</description>
+    <label>DG14 Follow-up Status</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Follow_Up_Type__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Follow_Up_Status__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Scheduled_Date_and_Time__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Next_Follow_up_Date_and_Time__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Overdue_Follow_up__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Follow_Up_Outcome__c</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Follow_up_Log__c</table>
+        </columns>
+        <masterLabel>Follow-up Status</masterLabel>
+    </sections>
+</ReportType>

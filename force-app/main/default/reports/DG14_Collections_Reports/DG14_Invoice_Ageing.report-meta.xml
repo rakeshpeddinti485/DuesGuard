@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+  <columns>
+    <field>Invoice__c$Name</field>
+  </columns>
+  <columns>
+    <field>Invoice__c$Invoice_Reference_Number__c</field>
+  </columns>
+  <columns>
+    <field>Invoice__c$Payment_Due_Date__c</field>
+  </columns>
+  <columns>
+    <field>Invoice__c$Days_Overdue__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>Invoice__c$Outstanding_Amount__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>Invoice__c$Interest_Recoverable__c</field>
+  </columns>
+  <description>DuesGuard Outstanding Invoice Ageing. Values respect the running user and current recorded balances.</description>
+  <filter>
+    <criteriaItems>
+      <column>Invoice__c$Invoice_Status__c</column>
+      <operator>equals</operator>
+      <value>Issued</value>
+    </criteriaItems>
+    <criteriaItems>
+      <column>Invoice__c$Outstanding_Amount__c</column>
+      <operator>greaterThan</operator>
+      <value>0</value>
+    </criteriaItems>
+  </filter>
+  <format>Summary</format>
+  <groupingsDown>
+    <dateGranularity>Day</dateGranularity>
+    <field>Invoice__c$Ageing_Bucket__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsDown>
+  <name>DG14 Outstanding Invoice Ageing</name>
+  <reportType>DG14_RT_Invoice_Ageing__c</reportType>
+  <scope>organization</scope>
+  <showDetails>true</showDetails>
+  <timeFrameFilter>
+    <dateColumn>Invoice__c$CreatedDate</dateColumn>
+    <interval>INTERVAL_CUSTOM</interval>
+  </timeFrameFilter>
+</Report>

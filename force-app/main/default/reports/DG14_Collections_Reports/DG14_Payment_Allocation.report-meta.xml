@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+  <columns>
+    <field>payment__c$Name</field>
+  </columns>
+  <columns>
+    <field>payment__c$Payment_Reference_Number__c</field>
+  </columns>
+  <columns>
+    <field>payment__c$Payment_Date__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>payment__c$Payment_Amount__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>payment__c$Total_Allocated_Amount__c</field>
+  </columns>
+  <columns>
+    <aggregateTypes>Sum</aggregateTypes>
+    <field>payment__c$Unallocated_Amount__c</field>
+  </columns>
+  <description>DuesGuard Payment Allocation Status. Values respect the running user and current recorded balances.</description>
+  <filter>
+    <criteriaItems>
+      <column>payment__c$Payment_Status__c</column>
+      <operator>equals</operator>
+      <value>Cleared</value>
+    </criteriaItems>
+  </filter>
+  <format>Summary</format>
+  <groupingsDown>
+    <dateGranularity>Day</dateGranularity>
+    <field>payment__c$Allocation_Status__c</field>
+    <sortOrder>Asc</sortOrder>
+  </groupingsDown>
+  <name>DG14 Payment Allocation Status</name>
+  <reportType>DG14_RT_Payment_Allocation__c</reportType>
+  <scope>organization</scope>
+  <showDetails>true</showDetails>
+  <timeFrameFilter>
+    <dateColumn>payment__c$CreatedDate</dateColumn>
+    <interval>INTERVAL_CUSTOM</interval>
+  </timeFrameFilter>
+</Report>

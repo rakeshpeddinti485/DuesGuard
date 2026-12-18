@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Recovery_Case__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>DuesGuard Active Recovery Pipeline reporting fields</description>
+    <label>DG14 Active Recovery Pipeline</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Case_Subject__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Case_Status__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Escalation_Stage__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Priority__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Next_Action_Date__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Current_Outstanding_Principal__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Current_Recoverable_Interest__c</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Recovery_Case__c</table>
+        </columns>
+        <masterLabel>Active Recovery Pipeline</masterLabel>
+    </sections>
+</ReportType>

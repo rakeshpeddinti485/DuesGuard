@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ReportFolder xmlns="http://soap.sforce.com/2006/04/metadata">
+    <accessType>Shared</accessType>
+    <folderShares>
+        <accessLevel>View</accessLevel>
+        <sharedTo>DG6_Manager</sharedTo>
+        <sharedToType>Role</sharedToType>
+    </folderShares>
+    <folderShares>
+        <accessLevel>View</accessLevel>
+        <sharedTo>DG6_Auditor</sharedTo>
+        <sharedToType>Role</sharedToType>
+    </folderShares>
+    <name>DuesGuard Collections Reports</name>
+</ReportFolder>

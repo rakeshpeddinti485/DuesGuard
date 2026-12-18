@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>DG11RiskBatch</members>
+        <members>DG11RiskBatchTest</members>
+        <members>DG12DashboardController</members>
+        <members>DG12DashboardControllerTest</members>
+        <members>DG13Recovery</members>
+        <members>DG13RecoveryTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>dgCollectionsDashboard</members>
+        <members>dgRecoverySummary</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>DG12_Analytics_Viewer</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>

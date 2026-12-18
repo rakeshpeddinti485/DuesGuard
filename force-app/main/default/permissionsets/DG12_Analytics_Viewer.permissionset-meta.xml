@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><classAccesses><apexClass>DG12DashboardController</apexClass><enabled>true</enabled></classAccesses><description>Read-only Apex entry point for DuesGuard collections overview. Grants no object or field permissions.</description><hasActivationRequired>false</hasActivationRequired><label>DG12 Analytics Viewer</label></PermissionSet>

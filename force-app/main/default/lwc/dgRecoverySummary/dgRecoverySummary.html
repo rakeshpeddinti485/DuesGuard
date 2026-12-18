@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="DuesGuard | Recovery review" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_small slds-m-bottom_medium">Internal review only. Recorded interest is not a verified legal claim. No notice or filing is sent.</p>
+            <template lwc:if={recordId}>
+                <lightning-record-view-form record-id={recordId} object-api-name="Recovery_Case__c">
+                    <lightning-output-field field-name="Case_Status__c"></lightning-output-field>
+                    <lightning-output-field field-name="Escalation_Stage__c"></lightning-output-field>
+                    <lightning-output-field field-name="Total_Recoverable_Amount__c"></lightning-output-field>
+                    <lightning-output-field field-name="Next_Action_Date__c"></lightning-output-field>
+                    <lightning-output-field field-name="Last_Summary_Generated__c"></lightning-output-field>
+                    <lightning-output-field field-name="Recovery_Case_Summary__c"></lightning-output-field>
+                </lightning-record-view-form>
+            </template>
+            <template lwc:else><p>Open a Recovery Case record to see its summary.</p></template>
+        </div>
+    </lightning-card>
+</template>
