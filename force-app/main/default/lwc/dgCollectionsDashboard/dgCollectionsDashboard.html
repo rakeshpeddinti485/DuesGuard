@@ -1,22 +1,37 @@
 <template>
-    <lightning-card title="DuesGuard | Collections overview" icon-name="standard:dashboard">
-        <lightning-button slot="actions" label="Refresh" onclick={refresh} disabled={loading}></lightning-button>
-        <div class="shell">
-            <p class="note">Issued invoices visible to your user. Amounts use the org's currency configuration. Risk scores are from the last batch, not live scores.</p>
-            <template lwc:if={loading}><lightning-spinner alternative-text="Loading collections" size="small"></lightning-spinner></template>
-            <template lwc:if={error}><div class="slds-text-color_error" role="alert">{error}</div></template>
+    <section class="workspace" aria-label="DuesGuard collections overview">
+        <header class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">DUESGUARD / RECEIVABLES MANAGEMENT</div>
+                <h1>Collections overview</h1>
+                <p>Monitor outstanding balances, overdue invoices and buyer risk in one workspace.</p>
+            </div>
+            <div class="refresh"><lightning-button label="Refresh data" icon-name="utility:refresh" onclick={refresh} disabled={loading}></lightning-button></div>
+        </header>
+        <div class="body">
+            <p class="note">Issued invoices visible to your user. Amounts follow your org currency configuration. Risk scores reflect the last calculation.</p>
+            <template lwc:if={loading}><div class="loading"><lightning-spinner alternative-text="Loading collections" size="small"></lightning-spinner></div></template>
+            <template lwc:if={error}><div class="error" role="alert">{error}</div></template>
             <template lwc:if={data}>
+                <div class="section-title"><h2>Financial position</h2><span>Visible issued invoices</span></div>
                 <div class="tiles">
-                    <div class="tile"><span>Outstanding principal</span><strong><lightning-formatted-number value={data.principal} maximum-fraction-digits="2"></lightning-formatted-number></strong></div>
-                    <div class="tile"><span>Overdue principal</span><strong><lightning-formatted-number value={data.overdue} maximum-fraction-digits="2"></lightning-formatted-number></strong></div>
-                    <div class="tile"><span>Recorded interest</span><strong><lightning-formatted-number value={data.interest} maximum-fraction-digits="2"></lightning-formatted-number></strong></div>
-                    <div class="tile"><span>Overdue invoices</span><strong>{data.overdueCount} / {data.invoiceCount}</strong></div>
+                    <article class="tile principal"><div class="tile-label"><lightning-icon icon-name="utility:currency" size="small" alternative-text=""></lightning-icon><span>Outstanding principal</span></div><strong><lightning-formatted-number value={data.principal} maximum-fraction-digits="2"></lightning-formatted-number></strong><p>Remaining invoice principal</p></article>
+                    <article class="tile overdue"><div class="tile-label"><lightning-icon icon-name="utility:warning" size="small" alternative-text=""></lightning-icon><span>Overdue principal</span></div><strong><lightning-formatted-number value={data.overdue} maximum-fraction-digits="2"></lightning-formatted-number></strong><p>Principal past due date</p></article>
+                    <article class="tile interest"><div class="tile-label"><lightning-icon icon-name="utility:chart" size="small" alternative-text=""></lightning-icon><span>Recorded interest</span></div><strong><lightning-formatted-number value={data.interest} maximum-fraction-digits="2"></lightning-formatted-number></strong><p>Recorded recoverable interest</p></article>
+                    <article class="tile invoices"><div class="tile-label"><lightning-icon icon-name="utility:date" size="small" alternative-text=""></lightning-icon><span>Overdue invoices</span></div><strong>{data.overdueCount} / {data.invoiceCount}</strong><p>Overdue / issued invoices</p></article>
                 </div>
-                <div class="barlabel">Overdue share of outstanding: {overduePercent}%</div>
-                <lightning-progress-bar value={overduePercent} size="large"></lightning-progress-bar>
-                <h2 class="slds-text-heading_small slds-m-top_large slds-m-bottom_small">Top 25 visible buyers by risk</h2>
-                <lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
+                <section class="panel exposure" aria-label="Overdue exposure">
+                    <div class="section-title"><h2>Overdue exposure</h2><strong class="percent">{overduePercent}%</strong></div>
+                    <lightning-progress-bar value={overduePercent} size="large"></lightning-progress-bar>
+                    <p class="muted">Overdue share of outstanding principal</p>
+                </section>
+                <section class="panel risk" aria-label="Buyer risk overview">
+                    <div class="section-title"><h2>Buyer risk overview</h2><span class="tag">LAST CALCULATED</span></div>
+                    <p class="muted">Top 25 visible buyers by risk score</p>
+                    <div class="table-wrap"><lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable></div>
+                </section>
             </template>
         </div>
-    </lightning-card>
+        <footer class="footer">DuesGuard <span>•</span> Internal collections workspace</footer>
+    </section>
 </template>

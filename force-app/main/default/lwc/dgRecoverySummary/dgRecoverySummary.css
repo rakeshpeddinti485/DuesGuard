@@ -1,0 +1,17 @@
+/* Scoped to the existing record-page component. */
+:host { display:block; color:#142a43; }
+.recovery { border:1px solid #dce5ed; background:#f4f7fb; border-radius:16px; overflow:hidden; box-shadow:0 5px 18px rgba(19,44,73,.07); }
+.hero { padding:1.35rem; color:#fff; background:linear-gradient(120deg,#10253f,#17466a 68%,#116b73); }
+.eyebrow { font-size:.65rem; font-weight:700; letter-spacing:.1em; color:#c0e9e9; margin-bottom:.5rem; }
+h1 { font-size:1.5rem; line-height:1.25; font-weight:750; margin:0; }
+.hero p { color:#e1edf4; margin:.45rem 0 0; font-size:.85rem; }
+.body { padding:1rem; }
+.note { background:#fff5e7; color:#714a19; border-left:3px solid #bd812e; padding:.75rem; line-height:1.5; font-size:.78rem; border-radius:0 8px 8px 0; margin-bottom:1rem; }
+.section-title { font-size:.95rem; font-weight:700; color:#17324e; margin-bottom:.75rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:.7rem; }
+.field { min-width:0; padding:.85rem; border:1px solid #e0e7ee; border-radius:10px; background:#fff; overflow-wrap:anywhere; }
+.field.amount { border-top:3px solid #147b72; }
+.summary { background:#fff; border:1px solid #dce5ed; border-radius:10px; padding:1rem; margin-top:1rem; overflow-wrap:anywhere; }
+.stamp { background:#edf4f7; border-radius:6px; padding:.45rem .7rem; margin-bottom:.8rem; }
+.empty { padding:1rem; background:#fff; border:1px dashed #b9c9d8; border-radius:8px; color:#52677c; }
+footer { color:#52677c; padding:.85rem 1rem; font-size:.72rem; border-top:1px solid #e0e7ef; }
