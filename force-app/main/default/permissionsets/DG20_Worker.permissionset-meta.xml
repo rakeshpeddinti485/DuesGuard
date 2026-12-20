@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>DG20_Worker</name>
+    </customPermissions>
+    <description>Additive permission; existing business record permissions are unchanged.</description>
+    <label>DuesGuard 2.0 Administrative Queue Worker</label>
+</PermissionSet>

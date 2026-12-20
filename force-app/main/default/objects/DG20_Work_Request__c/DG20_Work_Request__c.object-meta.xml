@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Private audit queue for reviewed DuesGuard operational requests; no direct user create or edit.</description>
+    <enableActivities>false</enableActivities>
+    <enableHistory>true</enableHistory>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>DuesGuard Work Request</label>
+    <nameField>
+        <displayFormat>DGW-{00000}</displayFormat>
+        <label>Work Request Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>DuesGuard Work Requests</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

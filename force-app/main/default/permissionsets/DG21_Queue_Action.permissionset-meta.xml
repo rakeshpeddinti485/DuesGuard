@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses><apexClass>DG21QueueAction</apexClass><enabled>true</enabled></classAccesses>
+    <description>Access to guided request adapter only. Separate DG20 operation permission and existing record access remain required.</description>
+    <label>DuesGuard Guided Queue Action</label>
+</PermissionSet>

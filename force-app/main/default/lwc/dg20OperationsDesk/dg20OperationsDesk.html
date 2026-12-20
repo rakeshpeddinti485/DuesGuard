@@ -1,0 +1,38 @@
+<template>
+    <section class="desk">
+        <header class="heading">
+            <div><p class="eyebrow">DuesGuard</p><h1>Operations Desk</h1><p>Record business activity and request controlled financial processing.</p></div>
+            <lightning-button label="Refresh" onclick={load} disabled={busy}></lightning-button>
+        </header>
+        <template if:true={error}><div class="error" role="alert">{error}</div></template>
+        <template if:true={busy}><lightning-spinner alternative-text="Working" size="small"></lightning-spinner></template>
+        <div class="grid">
+            <article class="panel">
+                <h2>New record</h2>
+                <p>Uses existing Salesforce layouts, duplicate rules and field permissions.</p>
+                <lightning-combobox label="Record type" value={createType} options={createOptions} onchange={changeCreate}></lightning-combobox>
+                <div class="actions"><lightning-button label="Open new record" variant="brand" onclick={openNew}></lightning-button></div>
+            </article>
+            <article class="panel">
+                <h2>Controlled processing</h2>
+                <template if:true={hasOperations}>
+                    <lightning-combobox label="Operation" value={operation} options={options} onchange={changeOperation}></lightning-combobox>
+                    <lightning-input label="Record ID or Salesforce record URL" value={inputTarget} onchange={changeTarget} required></lightning-input>
+                    <lightning-textarea label="Review reason" value={reason} onchange={changeReason} max-length="255"></lightning-textarea>
+                    <template if:true={isWriteoff}>
+                        <lightning-input type="number" label="Independently verified approved principal" value={reviewedAmount} step="0.01" min="0.01" onchange={changeAmount} required></lightning-input>
+                        <p class="note">Non-statutory write-off only. Compare the amount with the actual approval evidence before requesting posting.</p>
+                    </template>
+                    <div class="actions"><lightning-button label="Submit request" variant="brand" onclick={submit} disabled={disableSubmit}></lightning-button></div>
+                </template>
+                <template if:false={hasOperations}><p>No processing permissions are assigned to this user. Ask your administrator.</p></template>
+            </article>
+        </div>
+        <template if:true={hasOperations}>
+            <article class="panel table-panel">
+                <h2>My processing requests</h2><p>Pending requests are processed by the authorized scheduled worker. Failed requests do not commit financial changes.</p>
+                <lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column></lightning-datatable>
+            </article>
+        </template>
+    </section>
+</template>

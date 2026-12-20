@@ -3,6 +3,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>dg21FlowHub</componentName>
+                <identifier>c_dg21FlowHub</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>dgCollectionsDashboard</componentName>
                 <identifier>c_dgCollectionsDashboard</identifier>
             </componentInstance>

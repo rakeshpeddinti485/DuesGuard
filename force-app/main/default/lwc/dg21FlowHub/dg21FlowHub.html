@@ -1,0 +1,29 @@
+<template>
+    <section class="hub">
+        <header class="heading">
+            <h1>Guided operations</h1>
+            <p>DuesGuard receivables workspace</p>
+        </header>
+
+        <div class="grid">
+            <template for:each={flows} for:item="f">
+                <a key={f.id}
+                   class="tile"
+                   href={f.url}>
+
+                    <lightning-icon
+                        icon-name={f.icon}
+                        size="medium"
+                        alternative-text="">
+                    </lightning-icon>
+
+                    <span class="tileText">
+                        <strong>{f.title}</strong>
+                        <small>{f.description}</small>
+                    </span>
+
+                </a>
+            </template>
+        </div>
+    </section>
+</template>
