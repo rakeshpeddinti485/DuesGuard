@@ -1,0 +1,80 @@
+<template>
+    <section class="dashboard" aria-label="Payment allocation dashboard">
+        <header class="header">
+            <div>
+                <p class="eyebrow">DUESGUARD · PAYMENT</p>
+                <h2>Allocation overview</h2>
+                <template lwc:if={currentPayment}>
+                    <p class="subtitle">{name} · {reference} · {paymentDate}</p>
+                </template>
+            </div>
+            <template lwc:if={currentPayment}>
+                <div class="header-status">
+                    <span class="status-label">Payment status</span>
+                    <span class="status">{paymentStatus}</span>
+                    <span class="status-label">Allocation status</span>
+                    <span class="status">{allocationStatus}</span>
+                </div>
+            </template>
+        </header>
+        <template lwc:if={paymentLoading}>
+            <div class="loading"><lightning-spinner alternative-text="Loading payment" size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:elseif={paymentError}>
+            <div class="message error" role="alert">Unable to load this payment. {paymentError}</div>
+        </template>
+        <template lwc:else>
+            <div class="body">
+                <template lwc:if={buyerUrl}>
+                    <div class="buyer"><span>Buyer</span> <a href={buyerUrl}>{buyerLabel}</a></div>
+                </template>
+                <div class="metrics">
+                    <template for:each={cards} for:item="card">
+                        <div class={card.style} key={card.api}>
+                            <p class="metric-label">{card.label}</p>
+                            <p class="metric-value">{card.value}</p>
+                        </div>
+                    </template>
+                </div>
+                <template lwc:if={hasProgress}>
+                    <div class="progress-wrap">
+                        <div class="progress-heading"><span>Payment allocation progress</span><strong>{percentageLabel}</strong></div>
+                        <div class="progress" role="img" aria-label={percentageLabel}><div class="fill" style={barStyle}></div></div>
+                    </div>
+                </template>
+                <p class="note">Amounts above come from this payment record. Refresh the browser after allocation processing has completed.</p>
+                <div class="ledger-head">
+                    <div>
+                        <h3>Invoice allocations</h3>
+                        <p class="muted">Allocation records for this payment only.</p>
+                    </div>
+                    <lightning-combobox label="Filter allocations" value={filter} options={filterOptions} onchange={handleFilter}></lightning-combobox>
+                </div>
+                <template lwc:if={ledgerLoading}>
+                    <div class="loading"><lightning-spinner alternative-text="Loading allocations" size="small"></lightning-spinner></div>
+                </template>
+                <template lwc:elseif={ledgerError}>
+                    <div class="message error" role="alert">Unable to load allocation records. {ledgerError} Check read access and the Payment Allocations related list on the Payment page layout.</div>
+                </template>
+                <template lwc:else>
+                    <p class="count">{rowCountLabel}</p>
+                    <template lwc:if={listMayBeLimited}>
+                        <p class="message">Only the first page of visible allocation records is shown (up to 500). Use the full Payment Allocations related list for additional records.</p>
+                    </template>
+                    <template lwc:if={lookupMismatch}>
+                        <p class="message">Some returned records could not be verified as belonging to this payment and are hidden.</p>
+                    </template>
+                    <template lwc:if={hasRows}>
+                        <div class="table-shell">
+                            <lightning-datatable key-field="id" data={filteredRows} columns={columns} hide-checkbox-column></lightning-datatable>
+                        </div>
+                        <p class="note">Reversed rows show the historical allocation amounts, not active balances. A dash means the field is empty or not accessible.</p>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty">No visible allocation records match this filter. If this payment is new, run allocation and wait for it to complete before refreshing.</div>
+                    </template>
+                </template>
+            </div>
+        </template>
+    </section>
+</template>
